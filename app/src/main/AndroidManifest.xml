@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Required Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DivineStay"
+        tools:targetApi="31"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="true">
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyDmt3ewvrPnrrwwFqRVmyeMji655J8QBdc"/>
+
+        <!-- Launcher Activity -->
+        <activity
+            android:name=".LoginSignupActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Core Activities -->
+        <activity android:name=".HomeActivity"/>
+        <activity android:name=".NearbyHotelsActivity" />
+        <activity android:name=".HotelDetailsActivity" />
+        <activity android:name=".BookingActivity" />
+        <activity android:name=".CheckoutActivity" />
+        <activity android:name=".BookingDetailsActivity" />
+        <activity android:name=".BookingConfirmationActivity" />
+        <activity android:name=".SearchActivity" />
+        <activity android:name=".SearchResultsActivity" />
+        <activity android:name=".NotificationActivity" />
+        <activity android:name=".PopularPlacesByReligionActivity" />
+        <activity android:name=".FavouritesActivity" />
+        <activity android:name=".MyBookingsActivity" />
+        <activity android:name=".ProfileActivity" />
+
+
+    </application>
+</manifest>

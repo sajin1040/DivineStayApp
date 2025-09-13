@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "239969300390",
+    "project_id": "divine-stay",
+    "storage_bucket": "divine-stay.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:239969300390:android:b66c4afaad38c93c51e967",
+        "android_client_info": {
+          "package_name": "com.saveetha.divinestay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkG9O-fa6_TaP7qCThzgqfwriEnj603fM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

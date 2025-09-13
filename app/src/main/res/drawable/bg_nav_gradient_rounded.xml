@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Drop Shadow -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#33000000" /> <!-- Light shadow -->
+            <corners android:topLeftRadius="15dp" android:topRightRadius="15dp" />
+        </shape>
+    </item>
+
+    <!-- Gradient Background -->
+    <item android:top="2dp"> <!-- Pushes gradient below shadow -->
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/gradient_start"
+                android:centerColor="@color/gradient_middle"
+                android:endColor="@color/gradient_end"
+                android:type="linear" />
+            <corners android:topLeftRadius="15dp" android:topRightRadius="15dp" />
+        </shape>
+    </item>
+</layer-list>

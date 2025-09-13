@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme Colors -->
+    <color name="purple_200">#BB86FC</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="tab_selected_text">#000000</color> <!-- Black -->
+    <color name="tab_unselected_text">#808080</color> <!-- Gray -->
+
+
+    <!-- Custom UI Colors -->
+    <color name="login_btn_start">#FFDFAF</color>
+    <color name="login_btn_end">#B9874B</color>
+    <color name="dark_gray">#808080</color>
+    <color name="darker_gray">#A9A9A9</color>
+    <color name="gray">#7D7D91</color>
+    <color name="light_gray">#CCCCCC</color>
+    <color name="medium_gray">#6C7278</color>
+    <color name="soft_black">#333333</color>
+    <color name="divider_gray">#999999</color>
+    <color name="golden_yellow">#E29C33</color>
+    <color name="gradient_start">#FAE6C8</color> <!-- Top -->
+    <color name="gradient_middle">#F2C892</color> <!-- Middle -->
+    <color name="gradient_end">#D9A05B</color> <!-- Bottom -->
+
+</resources>

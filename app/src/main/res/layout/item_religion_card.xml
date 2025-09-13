@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:card_view="http://schemas.android.com/apk/res-auto"
+    android:layout_width="100dp"
+    android:layout_height="150dp"
+    android:layout_margin="4dp"
+    card_view:cardCornerRadius="10dp"
+    card_view:cardElevation="3dp"
+    card_view:cardUseCompatPadding="false">
+
+<RelativeLayout
+android:layout_width="match_parent"
+android:layout_height="match_parent">
+
+<!-- Full background image -->
+<ImageView
+    android:id="@+id/religionImage"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scaleType="centerCrop"
+    android:contentDescription="Religion Image"
+    android:src="@drawable/placeholder_image" />
+
+<!-- Gradient overlay at bottom -->
+<View
+    android:id="@+id/gradientOverlay"
+    android:layout_width="match_parent"
+    android:layout_height="42dp"
+    android:layout_alignParentBottom="true"
+    android:background="@drawable/text_gradient_overlay" />
+
+<!-- Religion name text -->
+<TextView
+    android:id="@+id/religionName"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_alignParentBottom="true"
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginBottom="4dp"
+    android:text="Religion"
+    android:textColor="@android:color/white"
+    android:textStyle="bold"
+    android:textSize="14sp"
+    android:ellipsize="end"
+    android:maxLines="1"
+    android:gravity="center_horizontal" />
+
+</RelativeLayout>
+    </androidx.cardview.widget.CardView>
