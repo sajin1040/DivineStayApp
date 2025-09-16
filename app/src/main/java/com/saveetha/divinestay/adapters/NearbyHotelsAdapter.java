@@ -24,18 +24,16 @@ public class NearbyHotelsAdapter extends RecyclerView.Adapter<NearbyHotelsAdapte
     private final Context context;
     private final ArrayList<HotelModel> hotelList;
     private final OnFavoriteClickListener favoriteClickListener;
-    private final boolean isFavouriteView;  // Default false if not passed
+    private final boolean isFavouriteView;
 
     public interface OnFavoriteClickListener {
         void onFavoriteClick(int position, HotelModel hotelModel);
     }
 
-    // Constructor for NearbyHotelsActivity
     public NearbyHotelsAdapter(Context context, ArrayList<HotelModel> hotelList, OnFavoriteClickListener listener) {
         this(context, hotelList, listener, false);
     }
 
-    // Constructor for FavouritesActivity (or when we don't show fav button)
     public NearbyHotelsAdapter(Context context, ArrayList<HotelModel> hotelList, OnFavoriteClickListener listener, boolean isFavouriteView) {
         this.context = context;
         this.hotelList = hotelList;
@@ -56,8 +54,13 @@ public class NearbyHotelsAdapter extends RecyclerView.Adapter<NearbyHotelsAdapte
 
         holder.txtName.setText(model.getName());
         holder.txtLocation.setText(model.getLocation());
+        holder.txtPrice.setText("₹" + model.getPrice());
+        holder.textRating.setText(model.getRating() != null && !model.getRating().isEmpty() ? model.getRating() : "N/A");
 
-        // Load image with fallback
+        // Set distance and duration with fallback if null or empty
+        holder.textDuration.setText(model.getDuration() != null && !model.getDuration().isEmpty() ? model.getDuration() : "--");
+        holder.textDistance.setText(model.getDistance() != null && !model.getDistance().isEmpty() ? model.getDistance() : "--");
+
         Picasso.get()
                 .load(model.getImageUrl())
                 .placeholder(R.drawable.placeholder_image)
@@ -76,7 +79,6 @@ public class NearbyHotelsAdapter extends RecyclerView.Adapter<NearbyHotelsAdapte
             });
         }
 
-        // Item click → open details
         holder.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(context, HotelDetailsActivity.class);
             intent.putExtra("hotel_id", model.getId());
@@ -95,8 +97,8 @@ public class NearbyHotelsAdapter extends RecyclerView.Adapter<NearbyHotelsAdapte
 
     public static class HotelViewHolder extends RecyclerView.ViewHolder {
         ImageView imgHotel;
-        TextView txtName, txtLocation;
-        ImageView btnFavorite;;
+        TextView txtName, txtLocation, txtPrice, textRating, textDuration, textDistance;
+        ImageView btnFavorite;
 
         public HotelViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -104,6 +106,12 @@ public class NearbyHotelsAdapter extends RecyclerView.Adapter<NearbyHotelsAdapte
             txtName = itemView.findViewById(R.id.textHotelName);
             txtLocation = itemView.findViewById(R.id.textHotelLocation);
             btnFavorite = itemView.findViewById(R.id.iconFav);
+            txtPrice = itemView.findViewById(R.id.textPrice);
+            textRating = itemView.findViewById(R.id.textRating);
+
+            // New views for distance and duration
+            textDuration = itemView.findViewById(R.id.textDuration);
+            textDistance = itemView.findViewById(R.id.textDistance);
         }
     }
 }

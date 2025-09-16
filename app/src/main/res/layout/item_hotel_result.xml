@@ -26,7 +26,6 @@
             app:layout_constraintHorizontal_bias="0"
             app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.RoundedImageView" />
 
-
         <LinearLayout
             android:id="@+id/ratingLayout"
             android:layout_width="wrap_content"
@@ -71,7 +70,6 @@
             app:layout_constraintTop_toTopOf="@id/imageHotel"
             app:layout_constraintEnd_toEndOf="parent"
             android:scaleType="centerInside"/>
-
 
         <TextView
             android:id="@+id/textHotelName"
@@ -118,6 +116,7 @@
             app:layout_constraintTop_toBottomOf="@id/textPrice"
             app:layout_constraintEnd_toEndOf="parent"/>
 
+        <!-- Distance and Duration Layout (replaces beds/baths) -->
         <LinearLayout
             android:id="@+id/detailsLayout"
             android:layout_width="wrap_content"
@@ -129,32 +128,40 @@
             app:layout_constraintStart_toStartOf="@id/textHotelName">
 
             <ImageView
+                android:id="@+id/iconDuration"
                 android:layout_width="16dp"
                 android:layout_height="16dp"
-                android:src="@drawable/ic_bed"
-                android:tint="#F59E42"/>
+                android:src="@drawable/ic_clock"
+                android:tint="#F59E42"
+                android:contentDescription="Duration icon" />
+
             <TextView
-                android:id="@+id/textBeds"
+                android:id="@+id/textDuration"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="3 bed · "
+                android:text="3 mins"
                 android:textColor="#555"
                 android:textSize="13sp"
-                android:paddingStart="3dp"/>
+                android:paddingStart="5dp"/>
+
             <ImageView
+                android:id="@+id/iconDistance"
                 android:layout_width="16dp"
                 android:layout_height="16dp"
-                android:src="@drawable/ic_bathroom"
-                android:layout_marginStart="5dp"
-                android:tint="#F59E42"/>
+                android:src="@drawable/ic_walk"
+                android:layout_marginStart="12dp"
+                android:tint="#F59E42"
+                android:contentDescription="Distance icon" />
+
             <TextView
-                android:id="@+id/textBaths"
+                android:id="@+id/textDistance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="3 bathroom"
+                android:text="300 meters"
                 android:textColor="#555"
                 android:textSize="13sp"
-                android:paddingStart="3dp"/>
+                android:paddingStart="5dp"/>
         </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>

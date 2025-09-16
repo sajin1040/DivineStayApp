@@ -5,7 +5,10 @@ import static com.saveetha.divinestay.Constants.BASE_URL;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.widget.*;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -13,7 +16,6 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 import com.saveetha.divinestay.utils.SessionManager;
-import com.saveetha.divinestay.utils.UserManager;
 import com.squareup.picasso.Callback;
 import com.squareup.picasso.MemoryPolicy;
 import com.squareup.picasso.NetworkPolicy;
@@ -39,6 +41,9 @@ public class CheckoutActivity extends AppCompatActivity {
     private int adults, children;
     private double latitude, longitude;
 
+    // Fixed owner phone (always used if not provided)
+    private static final String OWNER_PHONE = "9876543210";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,7 +67,7 @@ public class CheckoutActivity extends AppCompatActivity {
         totalPrice     = findViewById(R.id.totalPrice);
         btnConfirmPay  = findViewById(R.id.btnConfirmPay);
 
-        // Get data from BookingActivity
+        // Get data from BookingActivity / Intent
         Intent intent = getIntent();
         hotelId         = intent.getStringExtra("hotel_id");
         hotelNameStr    = intent.getStringExtra("hotel_name");
@@ -77,17 +82,22 @@ public class CheckoutActivity extends AppCompatActivity {
         total           = intent.getIntExtra("total_price", 0);
         hotelImgUrl     = intent.getStringExtra("hotel_image");
 
-        // ✅ New: extras for room type, phone, lat/lng
+        // Extras for room type and phone; provide defaults if missing
         roomType        = intent.getStringExtra("room_type");
-        if (roomType == null) roomType = "Standard";
+        if (roomType == null || roomType.trim().isEmpty()) roomType = "Standard";
+
         userPhone       = intent.getStringExtra("phone");
-        if (userPhone == null) userPhone = UserManager.getInstance().getPhone();
+        if (userPhone == null || userPhone.trim().isEmpty()) {
+            // Always use fixed owner phone if intent doesn't provide one
+            userPhone = OWNER_PHONE;
+        }
+
         latitude        = intent.getDoubleExtra("latitude", 0);
         longitude       = intent.getDoubleExtra("longitude", 0);
 
         guests = adults + children;
 
-        // Fill hotel details
+        // Fill hotel details (defensive checks)
         hotelName.setText(hotelNameStr != null ? hotelNameStr : "N/A");
         hotelLocation.setText(hotelLocationStr != null ? hotelLocationStr : "N/A");
         hotelRating.setText(hotelRatingStr != null ? hotelRatingStr : "N/A");
@@ -95,8 +105,9 @@ public class CheckoutActivity extends AppCompatActivity {
 
         Log.d("CheckoutActivity", "Hotel Image URL: " + hotelImgUrl);
         Log.d("CheckoutActivity", "Latitude: " + latitude + ", Longitude: " + longitude);
+        Log.d("CheckoutActivity", "Resolved userPhone: " + userPhone);
 
-        // Load hotel image
+        // Load hotel image (Picasso)
         if (hotelImgUrl != null && !hotelImgUrl.isEmpty()) {
             Picasso.get()
                     .load(hotelImgUrl)
@@ -114,18 +125,20 @@ public class CheckoutActivity extends AppCompatActivity {
             hotelImage.setImageResource(R.drawable.placeholder_image);
         }
 
-        // Summary
+        // Summary UI
         bookingDates.setText(formatDates(checkIn, checkOut));
         bookingGuest.setText(guests + " Guest" + (guests > 1 ? "s" : ""));
         bookingRoomType.setText(roomType);
-        bookingPhone.setText(userPhone != null ? userPhone : "N/A");
+        bookingPhone.setText(userPhone);
 
-        // Payment details
-        priceAmount.setText("₹" + (pricePerNight * nights));
+        // Payment details (compute totals)
+        int subTotal = pricePerNight * nights;
+        int totalAmount = subTotal + platformFeeInt;
+        priceAmount.setText("₹" + subTotal);
         platformFee.setText("₹" + platformFeeInt);
-        totalPrice.setText("₹" + (pricePerNight * nights + platformFeeInt));
+        totalPrice.setText("₹" + totalAmount);
 
-        // Confirm booking
+        // Confirm booking click
         btnConfirmPay.setOnClickListener(v -> saveBooking());
     }
 
@@ -146,7 +159,7 @@ public class CheckoutActivity extends AppCompatActivity {
                 return s1 + " - " + s2;
             } catch (Exception ignored) {}
         }
-        return start + " - " + end;
+        return (start != null ? start : "") + " - " + (end != null ? end : "");
     }
 
     private void saveBooking() {
@@ -166,7 +179,7 @@ public class CheckoutActivity extends AppCompatActivity {
                             startActivity(intent);
                             finish();
                         } else {
-                            Toast.makeText(this, obj.getString("message"), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, obj.optString("message", "Booking failed"), Toast.LENGTH_SHORT).show();
                         }
                     } catch (JSONException e) {
                         e.printStackTrace();
@@ -180,24 +193,24 @@ public class CheckoutActivity extends AppCompatActivity {
         ) {
             @Override
             protected Map<String, String> getParams() {
+                int computedTotal = pricePerNight * nights + platformFeeInt;
+
                 Map<String, String> params = new HashMap<>();
                 params.put("user_email", SessionManager.getInstance(CheckoutActivity.this).getEmail());
-                params.put("hotel_id", hotelId);
-                params.put("hotel_name", hotelNameStr);
+                params.put("hotel_id", hotelId != null ? hotelId : "");
+                params.put("hotel_name", hotelNameStr != null ? hotelNameStr : "");
                 params.put("hotel_image", hotelImgUrl != null ? hotelImgUrl : "");
-                params.put("check_in", checkIn);
-                params.put("check_out", checkOut);
+                params.put("check_in", checkIn != null ? checkIn : "");
+                params.put("check_out", checkOut != null ? checkOut : "");
                 params.put("adults", String.valueOf(adults));
                 params.put("children", String.valueOf(children));
-                params.put("room_type", roomType);
-                params.put("total_price", String.valueOf(pricePerNight * nights + platformFeeInt));
+                params.put("room_type", roomType != null ? roomType : "Standard");
+                params.put("total_price", String.valueOf(computedTotal));
                 params.put("platform_fee", String.valueOf(platformFeeInt));
                 params.put("nights", String.valueOf(nights));
-                params.put("user_phone", userPhone != null ? userPhone : "");
-                // ✅ Pass coordinates to backend too
+                params.put("user_phone", userPhone != null ? userPhone : OWNER_PHONE);
                 params.put("latitude", String.valueOf(latitude));
                 params.put("longitude", String.valueOf(longitude));
-
 
                 Log.d("CheckoutActivityParams", params.toString());
                 return params;

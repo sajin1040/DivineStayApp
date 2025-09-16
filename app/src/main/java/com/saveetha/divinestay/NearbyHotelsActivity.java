@@ -127,10 +127,17 @@ public class NearbyHotelsActivity extends AppCompatActivity {
                                     obj.getString("location"),
                                     obj.getString("image_url"),
                                     obj.getString("price"),
-                                    obj.getBoolean("is_favorite")
+                                    obj.optString("description", null),
+                                    obj.optString("facilities", null),
+                                    null,  // contact null for now
+                                    obj.getBoolean("is_favorite"),
+                                    obj.optString("rating", null),
+                                    obj.optString("distance", null),
+                                    obj.optString("duration", null)
                             );
                             hotelList.add(hotel);
                         }
+
                         adapter.notifyDataSetChanged();
                     } catch (Exception e) {
                         e.printStackTrace();

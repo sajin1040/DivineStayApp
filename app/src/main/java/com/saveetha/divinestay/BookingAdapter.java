@@ -41,10 +41,16 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
         holder.txtHotelName.setText(booking.getHotelName());
         holder.txtLocation.setText(booking.getLocation());
         holder.txtRating.setText(booking.getRating());
-        holder.txtPricePerNight.setText("₹" + booking.getPricePerNight());
+
+        // ✅ Show total price instead of price/night
+        holder.txtTotalPrice.setText("₹" + booking.getTotalPrice());
+
         holder.txtDates.setText(booking.getCheckinDate() + " - " + booking.getCheckoutDate());
         holder.txtGuest.setText(booking.getGuests());
-        Glide.with(holder.itemView.getContext()).load(booking.getImageUrl()).into(holder.hotelImage);
+
+        Glide.with(holder.itemView.getContext())
+                .load(booking.getImageUrl())
+                .into(holder.hotelImage);
 
         holder.itemView.setOnClickListener(v -> listener.onBookingClick(booking));
     }
@@ -56,7 +62,8 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
 
     static class BookingViewHolder extends RecyclerView.ViewHolder {
         ImageView hotelImage;
-        TextView txtHotelName, txtRating, txtLocation, txtPricePerNight, txtDates, txtGuest;
+        TextView txtHotelName, txtRating, txtLocation,
+                txtTotalPrice, txtDates, txtGuest;
 
         BookingViewHolder(View itemView) {
             super(itemView);
@@ -64,7 +71,7 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
             txtHotelName = itemView.findViewById(R.id.txtHotelName);
             txtRating = itemView.findViewById(R.id.txtRating);
             txtLocation = itemView.findViewById(R.id.txtLocation);
-            txtPricePerNight = itemView.findViewById(R.id.txtPricePerNight);
+            txtTotalPrice = itemView.findViewById(R.id.txtTotalPrice);
             txtDates = itemView.findViewById(R.id.txtDates);
             txtGuest = itemView.findViewById(R.id.txtGuest);
         }

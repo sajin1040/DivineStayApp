@@ -45,6 +45,7 @@
                         android:layout_width="28dp"
                         android:layout_height="28dp"
                         android:src="@drawable/ic_back"
+                        android:tint="@android:color/black"
                         android:background="?android:attr/selectableItemBackgroundBorderless"
                         android:contentDescription="Back"/>
 
@@ -54,9 +55,9 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:text="Hotel Details"
+                        android:text="Hotel Details   "
                         android:textSize="20sp"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@android:color/black"
                         android:textStyle="bold"/>
                 </LinearLayout>
             </FrameLayout>
@@ -104,7 +105,8 @@
                                 android:layout_width="12dp"
                                 android:layout_height="12dp"
                                 android:src="@drawable/ic_location"
-                                android:tint="#D5BFA2"/>
+                                android:tint="#B9874B"/>
+
                             <TextView
                                 android:id="@+id/textHotelLocation"
                                 android:layout_width="wrap_content"
@@ -118,23 +120,130 @@
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
                         android:layout_marginStart="10dp">
-                        <ImageView
-                            android:layout_width="15dp"
-                            android:layout_height="15dp"
-                            android:src="@drawable/ic_star"
-                            android:tint="#FFC44C"/>
-                        <TextView
-                            android:id="@+id/textRating"
+
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textColor="#222"
-                            android:textSize="15sp"
-                            android:textStyle="bold"
-                            android:paddingStart="4dp"/>
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:layout_width="15dp"
+                                android:layout_height="15dp"
+                                android:src="@drawable/ic_star"
+                                android:tint="#FFC44C"/>
+
+                            <TextView
+                                android:id="@+id/textRating"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="#222"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:paddingStart="4dp"/>
+                        </LinearLayout>
+
+                        <!-- Small text below rating -->
+                        <TextView
+                            android:id="@+id/textRatingLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Very Good"
+                            android:textSize="12sp"
+                            android:textColor="#666"
+                            android:layout_marginTop="2dp"/>
                     </LinearLayout>
+                </LinearLayout>
+
+                <!-- Space Header (new section) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Space"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#222"/>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/spaceList"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="13dp"
+                    android:orientation="vertical"
+                    android:gravity="start" >
+                    <!-- Add bullet points dynamically in code or static ones here -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="• 1 hall"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="• 2 bedrooms"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="• 2 bathrooms"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="• 1 kitchen"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="• 1 dining area"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="• 1 laundry area"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="• 2 balconies"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="• 1 car parking"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="4dp"/>
                 </LinearLayout>
 
                 <!-- Facilities Header -->
@@ -157,15 +266,6 @@
                         android:layout_width="0dp"
                         android:layout_height="1dp"
                         android:layout_weight="1"/>
-
-                    <TextView
-                        android:id="@+id/textFacilitiesSeeAll"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="See All"
-                        android:textSize="13sp"
-                        android:textColor="#F59E42"
-                        android:textStyle="bold"/>
                 </LinearLayout>
 
                 <LinearLayout

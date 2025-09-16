@@ -100,8 +100,12 @@ public class FavouritesActivity extends AppCompatActivity {
                                     obj.optString("description", ""),
                                     obj.optString("facilities", ""),
                                     obj.optString("contact", ""),
-                                    true // All are favourites in this list
+                                    true,                // isFavourite
+                                    obj.optString("rating", null),     // may be null
+                                    obj.optString("distance", null),   // may be null
+                                    obj.optString("duration", null)    // may be null
                             );
+
 
                             hotelList.add(hotel);
                         }

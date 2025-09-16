@@ -26,15 +26,17 @@
             android:layout_width="26dp"
             android:layout_height="26dp"
             android:src="@drawable/ic_back"
+            android:tint="@android:color/black"
             android:contentDescription="Back" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Booking Detail"
+            android:text="Booking Detail  "
             android:textStyle="bold"
             android:textSize="21sp"
             android:gravity="center"
+            android:textColor="@android:color/black"
             android:layout_weight="1"/>
     </LinearLayout>
 
@@ -102,7 +104,7 @@
                         android:id="@+id/textRating"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="4.9"
+                        android:text="4.5"
                         android:textColor="#222"
                         android:textSize="15sp"
                         android:textStyle="bold"
@@ -118,11 +120,12 @@
                     android:textSize="14sp"
                     android:layout_marginTop="1dp"/>
 
+                <!-- ✅ Changed to Total Price -->
                 <TextView
                     android:id="@+id/textHotelPrice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="₹0 /night"
+                    android:text="₹0 Total"
                     android:textColor="#F59E42"
                     android:textStyle="bold"
                     android:textSize="16sp"
@@ -168,7 +171,7 @@
         app:cardElevation="0dp"
         android:background="@android:color/transparent"
         app:layout_constraintTop_toBottomOf="@id/openMapText"
-        app:layout_constraintBottom_toTopOf="@id/bottomNavigationView"
+        app:layout_constraintBottom_toTopOf="@id/cancelBookingButton"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -325,6 +328,22 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
+
+    <!-- ✅ Cancel Booking Button -->
+    <Button
+        android:id="@+id/cancelBookingButton"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:text="Cancel Booking"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/login_button_bg"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigationView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
     <!-- Fixed Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
