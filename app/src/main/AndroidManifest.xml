@@ -48,6 +48,9 @@
         <activity android:name=".FavouritesActivity" />
         <activity android:name=".MyBookingsActivity" />
         <activity android:name=".ProfileActivity" />
+        <activity android:name=".FullScreenImageActivity"
+            android:theme="@style/Theme.AppCompat.NoActionBar"/>
+
 
 
     </application>

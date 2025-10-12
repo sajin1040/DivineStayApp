@@ -132,10 +132,17 @@ public class HotelDetailsActivity extends AppCompatActivity {
                                     .placeholder(R.drawable.placeholder_image)
                                     .error(R.drawable.error_image)
                                     .into(imageStay);
+
+                            // Click to open fullscreen
+                            imageStay.setOnClickListener(v -> {
+                                Intent intent = new Intent(HotelDetailsActivity.this, FullScreenImageActivity.class);
+                                intent.putExtra("image_url", imageUrl);
+                                startActivity(intent);
+                            });
+
                         } else {
                             imageStay.setImageResource(R.drawable.placeholder_image);
                         }
-
 
                         // Populate facilities
                         String facilities = obj.optString("facilities", "");
@@ -198,18 +205,12 @@ public class HotelDetailsActivity extends AppCompatActivity {
     }
 
     // MapView lifecycle methods
-    @Override
-    protected void onResume() { super.onResume(); mapView.onResume(); }
-    @Override
-    protected void onStart() { super.onStart(); mapView.onStart(); }
-    @Override
-    protected void onStop() { super.onStop(); mapView.onStop(); }
-    @Override
-    protected void onPause() { mapView.onPause(); super.onPause(); }
-    @Override
-    protected void onDestroy() { mapView.onDestroy(); super.onDestroy(); }
-    @Override
-    public void onLowMemory() { super.onLowMemory(); mapView.onLowMemory(); }
+    @Override protected void onResume() { super.onResume(); mapView.onResume(); }
+    @Override protected void onStart() { super.onStart(); mapView.onStart(); }
+    @Override protected void onStop() { super.onStop(); mapView.onStop(); }
+    @Override protected void onPause() { mapView.onPause(); super.onPause(); }
+    @Override protected void onDestroy() { mapView.onDestroy(); super.onDestroy(); }
+    @Override public void onLowMemory() { super.onLowMemory(); mapView.onLowMemory(); }
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
