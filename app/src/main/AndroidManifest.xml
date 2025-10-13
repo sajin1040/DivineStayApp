@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.saveetha.divinestay">
 
     <!-- Required Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Set targetSdkVersion to 35 (Android 15) in your build.gradle as well -->
 
     <application
         android:allowBackup="true"
@@ -16,7 +19,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DivineStay"
-        tools:targetApi="31"
+        tools:targetApi="35"
         android:networkSecurityConfig="@xml/network_security_config"
         android:usesCleartextTraffic="true">
         <meta-data
@@ -25,13 +28,16 @@
 
         <!-- Launcher Activity -->
         <activity
-            android:name=".LoginSignupActivity"
+            android:name=".WelcomeScreenActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Login/Signup Page -->
+        <activity android:name=".LoginSignupActivity" android:exported="true"/>
 
         <!-- Core Activities -->
         <activity android:name=".HomeActivity"/>
@@ -48,10 +54,9 @@
         <activity android:name=".FavouritesActivity" />
         <activity android:name=".MyBookingsActivity" />
         <activity android:name=".ProfileActivity" />
+        <activity android:name=".DeleteAccountActivity" />
+        <activity android:name=".PrivacyPolicyActivity" />
         <activity android:name=".FullScreenImageActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar"/>
-
-
-
     </application>
 </manifest>

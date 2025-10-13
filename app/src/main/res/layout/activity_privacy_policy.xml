@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- Top Bar with Back Icon -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="28dp"
+        android:paddingBottom="12dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/ic_back"
+            android:contentDescription="Back"
+            android:tint="@android:color/black" />
+    </LinearLayout>
+
+    <!-- Scrollable Privacy Policy Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="20dp"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Privacy Policy"
+                android:textSize="24sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Last Updated -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Last Updated: October 2025"
+                android:textSize="14sp"
+                android:textColor="#222"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- 1. Introduction -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Introduction"
+                android:textSize="20sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome to DivineStay. This Privacy Policy governs your use of our app and explains how we collect, use, disclose, and safeguard your information when you access our platform for booking hotels near holy places across India."
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- 2. Information We Collect -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Information We Collect"
+                android:textSize="20sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="We collect the following personal and booking-related information to provide and improve our services:"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="8dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• Name, email address, phone number, and password for identity and account security\n• Religious category selection and worship place choices for personalized recommendations\n• Hotel preferences, room types, number of adults/children, check-in and check-out dates, and special requests for booking management\n• Booking history and favorite hotels for user convenience\n• Details provided while editing or updating your profile\n• Cancellation and modification data for service processing\n• Device and usage data for analytics and app optimization"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- 3. Why We Collect Your Data -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Why We Collect Your Data"
+                android:textSize="20sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your data allows us to:"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="8dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• Authenticate your account and provide secure access\n• Suggest hotels and worship places based on religious preferences\n• Manage bookings, cancellations, and modifications\n• Display personalized notifications and offers\n• Enhance your experience by saving history and preferences\n• Improve customer support and resolve queries\n• Develop, test, and optimize DivineStay features"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- 4. Data Usage During Booking & Account Activities -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4. Data Usage During Booking &amp; Account Activities"
+                android:textSize="20sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="When you sign up, book a room, edit details, cancel or delete bookings, the following happens:"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="8dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• Registration: Stores your contact details, password (securely hashed), and preferred religious categories\n• Room Booking: Captures and processes booking-specific information including room type, number of guests, dates, and any special requests\n• Cancellation: Updates booking records and processes refunds if applicable, maintaining cancellation data for audit and improvement\n• Editing Profile: Updates only the selected personal/account fields, logs change history for your security\n• Account Deletion: On confirmation, your account and all booking/favorites are permanently deleted; some residual data (like anonymous booking stats) may be retained for analytics but is fully de-identified"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- 5. Data Security & Retention -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="5. Data Security &amp; Retention"
+                android:textSize="20sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DivineStay implements strong encryption, access controls, and regular audits to protect your personal, religious, and booking data. User data is retained only as long as necessary for account operation, legal compliance, and service improvements. Data from deleted accounts is anonymized and cannot be linked back to you."
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- 6. User Rights & Choices -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="6. User Rights &amp; Choices"
+                android:textSize="20sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="You have full control over your data:"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="8dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="• Update, correct, or delete account/profile information\n• Review current bookings, favorites, and booking history\n• Cancel or modify reservations via the app\n• Request complete account deletion with removal of all personal data\n• Contact customer support for clarification or assistance"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- 7. Changes to Privacy Policy -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="7. Changes to Privacy Policy"
+                android:textSize="20sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="We may update our privacy policy to reflect changes in legal requirements, technology, or business practices. Please check this page regularly for updates. Continued use of DivineStay after changes constitutes acceptance."
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- 8. Contact Information -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Contact Us"
+                android:textSize="20sp"
+                android:textColor="#D9A05B"
+                android:textStyle="bold"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="If you have any questions or need help regarding this privacy policy, please contact us at support@divinestay.com."
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:layout_marginBottom="30dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

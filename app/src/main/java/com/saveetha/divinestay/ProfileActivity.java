@@ -2,10 +2,12 @@ package com.saveetha.divinestay;
 
 import android.app.ProgressDialog;
 import android.content.Intent;
+import android.graphics.Paint;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
@@ -17,7 +19,8 @@ import org.json.JSONObject;
 public class ProfileActivity extends AppCompatActivity {
 
     private EditText firstName, lastName, email, phone;
-    private Button saveBtn, logoutBtn;
+    private Button saveBtn, logoutBtn, deleteAccountBtn;
+    private TextView privacyPolicyText;
     private ImageView backIcon;
     private SessionManager sessionManager;
     private String userId;
@@ -38,12 +41,27 @@ public class ProfileActivity extends AppCompatActivity {
         phone = findViewById(R.id.editPhone);
         saveBtn = findViewById(R.id.btnSaveChanges);
         logoutBtn = findViewById(R.id.btnLogout);
+        deleteAccountBtn = findViewById(R.id.btnDeleteAccount);
+        privacyPolicyText = findViewById(R.id.textPrivacyPolicy);
         backIcon = findViewById(R.id.backIcon);
+
+        // Underline Privacy Policy TextView programmatically
+        privacyPolicyText.setPaintFlags(privacyPolicyText.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
 
         backIcon.setOnClickListener(v -> finish());
 
         saveBtn.setOnClickListener(v -> updateProfile());
         logoutBtn.setOnClickListener(v -> logoutUser());
+
+        deleteAccountBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, DeleteAccountActivity.class);
+            startActivity(intent);
+        });
+
+        privacyPolicyText.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, PrivacyPolicyActivity.class);
+            startActivity(intent);
+        });
 
         fetchProfile();
     }
