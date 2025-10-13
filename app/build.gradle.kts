@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.saveetha.divinestay"
+    namespace = "com.simats.divinestay"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.saveetha.divinestay"
+        applicationId = "com.simats.divinestay"
         minSdk = 21
         targetSdk = 35
         versionCode = 1
@@ -66,6 +66,8 @@ dependencies {
     // Firebase
     implementation("com.google.firebase:firebase-auth:22.3.0")
     implementation("com.google.firebase:firebase-analytics:21.6.1")
+
+    implementation("com.android.billingclient:billing-ktx:6.1.0")
 
     // Unit Testing
     testImplementation(libs.junit)

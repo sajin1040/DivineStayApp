@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.saveetha.divinestay">
+    package="com.simats.divinestay">
 
     <!-- Required Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -28,7 +28,7 @@
 
         <!-- Launcher Activity -->
         <activity
-            android:name=".WelcomeScreenActivity"
+            android:name="com.simats.divinestay.WelcomeScreenActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -37,26 +37,26 @@
         </activity>
 
         <!-- Login/Signup Page -->
-        <activity android:name=".LoginSignupActivity" android:exported="true"/>
+        <activity android:name="com.simats.divinestay.LoginSignupActivity" android:exported="true"/>
 
         <!-- Core Activities -->
-        <activity android:name=".HomeActivity"/>
-        <activity android:name=".NearbyHotelsActivity" />
-        <activity android:name=".HotelDetailsActivity" />
-        <activity android:name=".BookingActivity" />
-        <activity android:name=".CheckoutActivity" />
-        <activity android:name=".BookingDetailsActivity" />
-        <activity android:name=".BookingConfirmationActivity" />
-        <activity android:name=".SearchActivity" />
-        <activity android:name=".SearchResultsActivity" />
-        <activity android:name=".NotificationActivity" />
-        <activity android:name=".PopularPlacesByReligionActivity" />
-        <activity android:name=".FavouritesActivity" />
-        <activity android:name=".MyBookingsActivity" />
-        <activity android:name=".ProfileActivity" />
-        <activity android:name=".DeleteAccountActivity" />
-        <activity android:name=".PrivacyPolicyActivity" />
-        <activity android:name=".FullScreenImageActivity"
+        <activity android:name="com.simats.divinestay.HomeActivity"/>
+        <activity android:name="com.simats.divinestay.NearbyHotelsActivity" />
+        <activity android:name="com.simats.divinestay.HotelDetailsActivity" />
+        <activity android:name="com.simats.divinestay.BookingActivity" />
+        <activity android:name="com.simats.divinestay.CheckoutActivity" />
+        <activity android:name="com.simats.divinestay.BookingDetailsActivity" />
+        <activity android:name="com.simats.divinestay.BookingConfirmationActivity" />
+        <activity android:name="com.simats.divinestay.SearchActivity" />
+        <activity android:name="com.simats.divinestay.SearchResultsActivity" />
+        <activity android:name="com.simats.divinestay.NotificationActivity" />
+        <activity android:name="com.simats.divinestay.PopularPlacesByReligionActivity" />
+        <activity android:name="com.simats.divinestay.FavouritesActivity" />
+        <activity android:name="com.simats.divinestay.MyBookingsActivity" />
+        <activity android:name="com.simats.divinestay.ProfileActivity" />
+        <activity android:name="com.simats.divinestay.DeleteAccountActivity" />
+        <activity android:name="com.simats.divinestay.PrivacyPolicyActivity" />
+        <activity android:name="com.simats.divinestay.FullScreenImageActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar"/>
     </application>
 </manifest>
